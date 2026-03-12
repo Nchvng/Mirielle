@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head> 
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mirielle - Home</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/Home/favicon-32x32.png">
+  <link rel="icon" href="/Home/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.0.2/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet" href="/style.css">
+  <script src="https://fpyf8.com/88/tag.min.js" data-zone="178345" async data-cfasync="false"></script>  
+</head>
+<body>
+    
+    <header>
+        <nav>
+            <h1 class="gradient-text">CmnFlix</h1>
+            <div class="end_bx">               
+                <ul>
+                    <li><a href="/"  class="active">Home</a></li>
+                    <li><a href="/movies">Movies</a></li>
+                    <li><a href="/shows">Shows</a></li>
+                    <li><a href="/categories">Categories</a></li>
+                    <li><a href="/about-us">About</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                </ul> 
+                <form action="/search" method="GET" class="search">
+                    <input type="text" name="q" placeholder="Search movies & shows..." />
+                    <button type="submit"><i class="fa-solid fa-magnifying-glass" id="search_icon"></i></button>
+                </form>
+                <div class="signin">
+                    <% if (user && user.email === 'melkylie8@gmail.com') { %>
+                        <a href="/admin"><i class="fa-solid fa-user"></i></a>
+                    <% } %>
+                    <% if (user) { %>
+                        <a href="/logout"><i class="fa-solid fa-right-from-bracket icon"></i></a>
+                      <% } else { %>
+                        <a href="/login"><i class="fa-solid fa-user icon"></i></a>
+                    <% } %>
+                </div>
+                <div class="hamburger">
+                    <div class="hamburger-icon"></div>
+                    <div class="hamburger-icon"></div>
+                    <div class="hamburger-icon"></div>
+                </div>
+            </div>   
+        </nav> 
+
+
+        <div class="content">
+            <h5>Duration: <span id="header_dur">3h 18m</span></h5>
+            <h5 id="header_gen"><span style="color:limegreen;">PG-13 </span> <i class="fa-solid fa-star"></i>7.6 <strong> Action / Sci-Fi / Adventure / Fantasy</strong></h5>
+            <h1 id="header_title">Avatar: Fire and Ash</h1>
+            <p id="header_pra">In the wake of the devastating war against the RDA and the loss of their eldest son, Jake Sully and Neytiri face a new threat on Pandora: the Ash People, a violent and power-hungry Na'vi tribe led by the ruthless Varang. Jake's family must fight for their survival and the future of Pandora in a conflict that pushes them to their emotional and physical limits</p>
+            <h6 id="header_gen1"><strong>Release Date: </strong><span>December 19, 2025 (USA)</h6>
+            <h6 id="header_gen2"><strong>Director: </strong><span>James Cameron</span></h6>
+            <h6 id="header_gen3"><strong>Cast: </strong><span>Sam Worthington, Zoe Saldaña, Sigourney Weaver, Stephen Lang, Oona Chaplin, Jack Champion, Kate Winslet, Cliff Curtis, Joel David Moore</span></h3>
+            <div class="btns" id="header_btns">
+                <a href="" class="d-btn"><i class="fa-solid fa-plus-minus"></i> Captcha</a>                      
+            </div>
+        </div>
+        
+
+        <div class="slider_btns">
+            <h6 class="slider"></h6>
+            <h6 class="slider"></h6>
+            <h6 class="slider"></h6>
+            <h6 class="slider"></h6>
+            <h6 class="slider"></h6>
+            <h6 class="slider"></h6>
+            <h6 class="slider"></h6>
+            <h6 class="slider"></h6>
+            <h6 class="slider"></h6>
+            <h6 class="slider"></h6>
+        </div>
+    </header>
+
+
+    <!--trending box-->
+    <div class="tranding_bx">
+        <a href="#"><i class="fa-solid fa-fire"></i> Trending<span></span></a>
+        <a href="#"><i class="fa-solid fa-star"></i> Popular<span></span></a>        
+        <a href="#"><i class="fa-solid fa-plus"></i>Latest<span></span></a>
+    </div>
+
+
+    <!--welcome box-->
+    <div class="welcome">
+        <h4 class="wlcm">Welcome to, <small class="gradient-text">CmnFlix</small></h4>
+        <p>Discover your favorite Movies & TV shows in high quality!</p>
+    </div>
+
+
+    <button id="backToTopBtn" class="back-to-top-btn">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+    
+
+    <section class="begin">  
+        <h6 class="s1"><i class="fa-solid fa-fire"></i> Trending</a></h6>
+        <div class="movie-grid">
+            <button class="scroll-arrow scroll-left">&laquo;</button>
+            <button class="scroll-arrow scroll-right">&raquo;</button>
+            <!--movies box strat-->
+            <div class="movie_bx_1 grid" id="mvoes_bx_1">                
+                <% trending.forEach(movie => { %>
+                    <div class="card cord">
+                        <div class="image-card">
+                            <a href="<%= movie.type === 'movie' ? '/movies/' + movie.url : '/shows/' + movie.url %>"><img src="https://f005.backblazeb2.com/file/CmnFlix/<%= encodeURIComponent(movie.type === 'movie' ? movie.poster : movie.poster) %>"></a>
+                        </div>
+                        <div>
+                            <h5><%= movie.title %></h5>
+                        </div> 
+                    </div>
+                <% }) %>   
+                <a href="/trending" class="arrow">→</a>
+            </div>
+        </div>
+    </section> 
+
+         
+    <section style="margin-top: -10px;">  
+        <h6 class="s1"><i class="fa-solid fa-star"></i> Popular</a></h6>
+        <div class="movie-grid">
+            <button class="scroll-arrow scroll-left">&laquo;</button>
+            <button class="scroll-arrow scroll-right">&raquo;</button>
+            <!--movies box strat-->
+            <div class="movie_bx_1 grid" id="mvoes_bx_1">                
+                <% popular.forEach(movie => { %>
+                    <div class="card cord">
+                        <div class="image-card">
+                            <a href="<%= movie.type === 'movie' ? '/movies/' + movie.url : '/shows/' + movie.url %>"><img src="https://f005.backblazeb2.com/file/CmnFlix/<%= encodeURIComponent(movie.type === 'movie' ? movie.poster : movie.poster) %>"></a>
+                        </div>
+                        <div>
+                            <h5><%= movie.title %></h5>
+                        </div> 
+                    </div>
+                <% }) %>  
+                <a href="/popular" class="arrow">→</a>  
+            </div>
+        </div>
+    </section>
+       
+
+    <section style="margin-top: -10px;">  
+        <h6 class="s1"><i class="fa-solid fa-plus"></i> Latest</a></h6>
+        <div class="movie-grid">
+            <button class="scroll-arrow scroll-left">&laquo;</button>
+            <button class="scroll-arrow scroll-right">&raquo;</button>
+            <!--movies box strat-->
+            <div class="movie_bx_1 grid" id="mvoes_bx_1">                
+                <% latest.forEach(movie => { %>
+                    <div class="card cord">
+                        <div class="image-card">
+                            <a href="<%= movie.type === 'movie' ? '/movies/' + movie.url : '/shows/' + movie.url %>"><img src="https://f005.backblazeb2.com/file/CmnFlix/<%= encodeURIComponent(movie.type === 'movie' ? movie.poster : movie.poster) %>"></a>
+                        </div>
+                        <div>
+                            <h5><%= movie.title %></h5>
+                        </div> 
+                    </div>
+                <% }) %>  
+                <a href="/latest" class="arrow">→</a>   
+            </div>
+        </div>
+    </section>
+
+
+    <footer>
+    <h1 class="gradient-text"><a href="/">CmnFlix</a></h1>
+    <p><a style="color: limegreen; font-size: 11px; text-decoration: none;" href="/Terms_and_Conditions">Terms and Conditions</a></p>
+    <p><a style="color: limegreen; font-size: 11px; text-decoration: none;" href="/Privacy_Policy">Privacy Policy</a></p>
+    <p>&copy; 2025 CmnFlix. All rights reserved</p>
+  </footer>
+
+    <script src="/script.js"></script>
+    <script src="/scroll.js"></script>
+    <script> 
+        //FUNCTIONAL 
+        let header_dur = document.getElementById('header_dur');
+        let header_gen = document.getElementById('header_gen');
+        let header_title = document.getElementById('header_title');
+        let header_pra = document.getElementById('header_pra');
+        let header_gen1 = document.getElementById('header_gen1');
+        let header_gen2 = document.getElementById('header_gen2');
+        let header_gen3 = document.getElementById('header_gen3');
+        let header = document.getElementsByTagName('header')[0];
+        let slider_btn = document.getElementsByClassName('slider');
+        
+
+        const slider_load = () => {
+            setTimeout(() => {
+                header.style.background = "url('/Home/Avatar Fire and Ash.jpg')no-repeat center center/cover";
+                header_dur.innerHTML = "3h 18m";
+                header_gen.innerHTML = `<span style="color:limegreen;">PG-13 </span> <i class="fa-solid fa-star"></i>7.6<span> Action / Sci-Fi / Adventure / Fantasy</span>`
+                header_title.innerHTML = "Avatar: Fire and Ash";
+                header_pra.innerHTML = "In the wake of the devastating war against the RDA and the loss of their eldest son, Jake Sully and Neytiri face a new threat on Pandora: the Ash People, a violent and power-hungry Na'vi tribe led by the ruthless Varang. Jake's family must fight for their survival and the future of Pandora in a conflict that pushes them to their emotional and physical limits";
+                header_gen1.innerHTML = `<strong>Release Date: </strong><span>December 19, 2025 (USA)`;
+                header_gen2.innerHTML = `<strong>Director: </strong><span>James Cameron</span>`;
+                header_gen3.innerHTML = `<strong>Cast: </strong><span>Sam Worthington, Zoe Saldaña, Sigourney Weaver, Stephen Lang, Oona Chaplin, Jack Champion, Kate Winslet, Cliff Curtis, Joel David Moore</span>`;
+                header_btns.innerHTML = `
+                    <a href="/movies/Avatar Fire and Ash" class="d-btn"><i class="fa-solid fa-plus-minus"></i> Captcha</a>
+                    ` 
+                    slider_btn[0].style.background =  "limegreen";
+                    slider_btn[1].style.background =  "rgb(0, 255, 0, .3)";
+                    slider_btn[9].style.background =  "rgb(0, 255, 0, .3)";              
+            }, 0);
+            setTimeout(() => {
+                header.style.background = "url('/Home/Stranger Things.jpg')no-repeat center center/cover";
+                header_dur.innerHTML = "45m";
+                header_gen.innerHTML = `<span style="color:limegreen;">PG-14 <i class="fa-solid fa-star"></i>8.6<span> Drama / Horror / Sci-Fi</span>`
+                header_title.innerHTML = "Stranger Things";
+                header_pra.innerHTML = "This dark comedy series follows Wednesday Addams as she navigates her years at Nevermore Academy. With a focus on her psychic abilities, she investigates a series of murders while grappling with her identity and the challenges of teenage life, all with her signature macabre flair.";
+                header_gen1.innerHTML = `<strong>Release Date: </strong><span>July 15, 2016 (USA)`;
+                header_gen2.innerHTML = `<strong>Creator: </strong><span>Ross Duffer & Matt Duffer</span>`;
+                header_gen3.innerHTML = `<strong>Cast: </strong><span>Millie Bobby Brown, Winona Ryder, David Harbour, Finn Wolfhard, Gaten Matarazzo as Dustin Henderson, Caleb McLaughlin, Charlie Heaton, Natalia Dyer, Joe Keery</span>`;
+                header_btns.innerHTML = `
+                    <a href="/Shows/Stranger Things" class="d-btn"><i class="fa-solid fa-plus-minus"></i> Captcha</a>
+                    ` 
+                slider_btn[0].style.background =  "rgb(0, 255, 0, .3)";
+                slider_btn[1].style.background =  "limegreen";               
+            }, 7000);            
+            setTimeout(() => {
+                header.style.background = "url('/Home/IT Welcome to Derry.jpg')no-repeat center center/cover"; 
+                header_dur.innerHTML = "1h";
+                header_gen.innerHTML = `<span style="color:limegreen;">TV-MA <i class="fa-solid fa-star"></i>8.1<span> Comedy / Mystery / Crime / Drama</span>`
+                header_title.innerHTML = "IT: Welcome to Derry";
+                header_pra.innerHTML = "In 1962, amid a spate of unexplained disappearances of local children, a group of misfit friends begin to suspect a long-buried evil lurking. As the kids set out to determine what's really going on, a rising unease prompts several townspeople to work together to restore peace – all while a U.S. military operation seeks to exploit Derry for its own objectives.";
+                header_gen1.innerHTML = `<strong>Release Date: </strong><span>August 31, 2021 (USA)`;
+                header_gen2.innerHTML = `<strong>Creator: </strong><span>Andy Muschietti, Barbara Muschietti & Jason Fuchs</span>`;
+                header_gen3.innerHTML = `<strong>Cast: </strong><span>Taylour Paige, Jovan Adepo, Matilda Lawler, Amanda Christine, Clara Stack, Chris Chalk, James Remar, Stephen Rider, Blake Cameron James</span>`;
+                header_btns.innerHTML = `
+                    <a href="/shows/IT.Welcome.to.Derry" class="d-btn"><i class="fa-solid fa-plus-minus"></i> Captcha</a>
+                    ` 
+                slider_btn[1].style.background =  "rgb(0, 255, 0, .3)";
+                slider_btn[2].style.background =  "limegreen";                
+                
+            }, 14000);
+            setTimeout(() => {
+                header.style.background = "url('/Home/Zootopia 2.jpg')no-repeat center center/cover"; 
+                header_dur.innerHTML = "1h 48m";
+                header_gen.innerHTML = `<span style="color:limegreen;">PG <i class="fa-solid fa-star"></i>7.6<span> Animation / Comedy / Action / Family / Crime</span>`
+                header_title.innerHTML = "Zootopia 2";
+                header_pra.innerHTML = "After cracking the biggest case in Zootopia's history, rookie cops Judy Hopps and Nick Wilde find themselves on the twisting trail of a great mystery when Gary De’Snake arrives and turns the animal metropolis upside down. To crack the case, Judy and Nick must go undercover to unexpected new parts of town, where their growing partnership is tested like never before.";
+                header_gen1.innerHTML = `<strong>Release Date: </strong><span>August 4, 2025 (USA)`;
+                header_gen2.innerHTML = `<strong>Director: </strong><span>Jared Bush & Byron Howard</span>`;
+                header_gen3.innerHTML = `<strong>Cast: </strong><span>Julia Garner, Josh Brolin, Alden Ehrenreich, Austin Abrams, Benedict Wong, Amy Madigan, Cary Christopher, Toby Huss, Whitmer Thomas</span>`;
+                header_btns.innerHTML = `
+                    <a href="/movies/Zootopia 2" class="d-btn"><i class="fa-solid fa-plus-minus"></i> Captcha</a>
+                    ` 
+                slider_btn[2].style.background =  "rgb(0, 255, 0, .3)";
+                slider_btn[3].style.background =  "limegreen";  
+            }, 21000);
+            setTimeout(() => {
+                header.style.background = "url('/Home/Pluribus.jpg')no-repeat center center/cover";     
+                header_dur.innerHTML = "1h";
+                header_gen.innerHTML = `<span style="color:limegreen;">TV-MA </span><i class="fa-solid fa-star"></i>8.3<span> Drama / Sci-Fi / Fantasy / Comedy</span>`
+                header_title.innerHTML = "Pluribus";
+                header_pra.innerHTML = "In a world overtaken by a mysterious wave of forced happiness, Carol Sturka, one of the immune few, must uncover what's really going on - and save humanity from its artificial bliss.";
+                header_gen1.innerHTML = `<strong>Release Date: </strong><span>November 6, 2025 (USA)`;
+                header_gen2.innerHTML = `<strong>Creator: </strong><span>Vince Gilligan/span>`;
+                header_gen3.innerHTML = `<strong>Cast: </strong><span>Rhea Seehorn, Karolina Wydra, Carlos Manuel Vesga, Miriam Shor, Patrick Fabian, Samba Schutte, Menik Gooneratne, Anna Mhairi, Max Reeves</span>`;
+                header_btns.innerHTML = `
+                    <a href="/shows/Pluribus" class="d-btn"><i class="fa-solid fa-plus-minus"></i> Captcha</a>
+                    ` 
+                slider_btn[3].style.background =  "rgb(0, 255, 0, .3)";
+                slider_btn[4].style.background =  "limegreen";                  
+            }, 28000);
+            setTimeout(() => {
+                header.style.background = "url('/Home/The Buccaneers.jpg')no-repeat center center/cover";   
+                header_dur.innerHTML = "52m";
+                header_gen.innerHTML = `<i class="fa-solid fa-star"></i>6.6<span> Drama</span>`
+                header_title.innerHTML = "The Buccaneers";
+                header_pra.innerHTML = "A group of fun-loving American girls burst onto the scene in tightly corseted 1870s London, kicking off an Anglo-American culture clash. Sent to secure husbands and status, the buccaneers' hearts are set on much more than that."   
+                header_gen1.innerHTML = `<strong>Release Date: </strong><span>November 8, 2023 (USA)`;
+                header_gen2.innerHTML = `<strong>Director: </strong><span>Katherine Jakeways</span>`;
+                header_gen3.innerHTML = `<strong>Cast: </strong><span>Kristine Froseth, Alisha Boe, Matthew Broome, Josh Dylan, Barney Fishwick, Aubri Ibrag, Guy Remmers, Mia Threapleton, Josie Totah</span>`;
+                header_btns.innerHTML = `
+                    <a href="/shows/The.Buccaneers" class="d-btn"><i class="fa-solid fa-plus-minus"></i> Captcha</a>
+                    ` 
+                slider_btn[4].style.background =  "rgb(0, 255, 0, .3)";
+                slider_btn[5].style.background =  "limegreen";                
+            }, 35000);
+            setTimeout(() => {
+                header.style.background = "url('/Home/Superman.jpg')no-repeat center top/cover";   
+                header_dur.innerHTML = "2h 8m";
+                header_gen.innerHTML = `<i class="fa-solid fa-star"></i>7.5<span> Action / Sci-Fi / Adventure</span>`
+                header_title.innerHTML = "Superman";
+                header_pra.innerHTML = "When Superman gets drawn into conflicts at home and abroad, his actions are questioned, giving tech billionaire Lex Luthor the opportunity to get the Man of Steel out of the way for good. Will intrepid reporter Lois Lane and Superman's four-legged companion, Krypto, be able to help him before it's too late?";
+                header_gen1.innerHTML = `<strong>Release Date: </strong><span>July 10, 2025 (Australia)`;
+                header_gen2.innerHTML = `<strong>Director: </strong><span>James Gunn</span>`;
+                header_gen3.innerHTML = `<strong>Cast: </strong><span>David Corenswet, Rachel Brosnahan, Nicholas Hoult, Edi Gathegi, Nathan Fillion, Isabela Merced, María Gabriela de Faría, Skyler Gisondo, Alan Tudyk</span>`;
+                header_btns.innerHTML = `
+                    <a href="/movies/Superman" class="d-btn"><i class="fa-solid fa-plus-minus"></i> Captcha</a>
+                    ` 
+                slider_btn[5].style.background =  "rgb(0, 255, 0, .3)";
+                slider_btn[6].style.background =  "limegreen";           
+            }, 42000);            
+            setTimeout(() => {
+                header.style.background = "url('/Home/Grimsburg.jpg')no-repeat center center/cover";
+                header_dur.innerHTML = "24m";
+                header_gen.innerHTML = `<i class="fa-solid fa-star"></i>6.1<span> Animation / Mystery / Comedy</span>`
+                header_title.innerHTML = "Grimsburg";
+                header_pra.innerHTML = "Marvin Flute, who might be the greatest detective ever, has one mystery he still can't crack: his family. He will follow every lead he's got to redeem himself with the ex-wife he never stopped loving.";
+                header_gen1.innerHTML = `<strong>Release Date: </strong><span>January 7, 2024 (USA)`;
+                header_gen2.innerHTML = `<strong>Director: </strong><span>Chadd Gindin, Catlan McClelland, Matthew Schlissel</span>`;
+                header_gen3.innerHTML = `<strong>Cast: </strong><span>Jon Hamm, Rachel Dratch, Erinn Hayes, Kevin Michael Richardson, Greg Chun, Alan Tudyk, Kaniehtiio Horn, Wendi McLendon-Covey, JP Karliak</span>`;
+                header_btns.innerHTML = `
+                    <a href="/shows/Grimsburg" class="d-btn"><i class="fa-solid fa-plus-minus"></i> Captcha</a>
+                    ` 
+                slider_btn[6].style.background =  "rgb(0, 255, 0, .3)";
+                slider_btn[7].style.background =  "limegreen";               
+            }, 49000);
+            setTimeout(() => {
+                header.style.background = "url('/Home/2 broke girls.jpg')no-repeat center center/cover";   
+                header_dur.innerHTML = "22m";
+                header_gen.innerHTML = `<i class="fa-solid fa-star"></i>6.6<span> Comedy</span>`
+                header_title.innerHTML = "2 Broke Girls";
+                header_pra.innerHTML = "Set in the bustling borough of Brooklyn; Max and Caroline, two girls in their mid-twenties, work at a Brooklyn restaurant as waitresses. Together, they dream of starting up their cupcake business, but always find themselves without money.";
+                header_gen1.innerHTML = `<strong>Release Date: </strong><span>September 19, 2011 (USA)`;
+                header_gen2.innerHTML = `<strong>Director: </strong><span>Michael Patrick King, Whitney Cummings</span>`;
+                header_gen3.innerHTML = `<strong>Cast: </strong><span>Kat Dennings, Beth Behrs, Garrett Morris, Jennifer Coolidge, Matthew Moy, Nick Zano, Jonathan Kite, Riki Lindhome, Edna B. Haynes</span>`;
+                header_btns.innerHTML = `
+                    <a href="/shows/2.Broke.Girls" class="d-btn"><i class="fa-solid fa-plus-minus"></i> Captcha</a>
+                    ` 
+                slider_btn[7].style.background =  "rgb(0, 255, 0, .3)";
+                slider_btn[8].style.background =  "limegreen";            
+            }, 56000);
+            setTimeout(() => {
+                header.style.background = "url('/Home/Jujutsu Kaisen.jpg')no-repeat center center/cover"; 
+                header_dur.innerHTML = "24m";
+                header_gen.innerHTML = `<i class="fa-solid fa-star"></i>8.5<span> Animation / Anime / Fantasy / Action</span>`
+                header_title.innerHTML = "Jujutsu Kaisen";
+                header_pra.innerHTML = "This anime series follows Yuji Itadori, a high school student who becomes involved in the world of curses after ingesting a powerful cursed object. He joins a secret organization of jujutsu sorcerers to battle malevolent spirits, uncovering dark secrets and forming bonds with his allies.";
+                header_gen1.innerHTML = `<strong>Release Date: </strong><span>October 3, 2020 (Japan)`;
+                header_gen2.innerHTML = `<strong>Director: </strong><span>Gege Akutami</span>`;
+                header_gen3.innerHTML = `<strong>Cast: </strong><span>Junya Enoki, Adam McArthur, Nobunaga Shimazaki, Yuichi Nakamura, Tomokazu Seki, Kazuya Nakai, Yoshitsugu Matsuoka, Takahiro Sakurai, Miwa Matsumoto</span>`;
+                header_btns.innerHTML = `
+                    <a href="/shows/Jujutsu.Kaisen" class="d-btn"><i class="fa-solid fa-plus-minus"></i> Captcha</a>
+                    ` 
+                slider_btn[8].style.background =  "rgb(0, 255, 0, .3)";
+                slider_btn[9].style.background =  "limegreen";              
+            }, 63000);           
+        }
+        
+        setInterval(slider_load, 70000);
+        slider_load();
+    </script>
+</body>
+</html>

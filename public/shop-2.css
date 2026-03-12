@@ -1,0 +1,238 @@
+@import url('https://fonts.googleapis.com/css2?family=Arizonia&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&display=swap');
+body{
+    background-color: #ffeed7;
+    font-family: 'Playfair Display', serif;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+
+
+
+
+.page-main {
+    flex-grow: 1; 
+    display: flex;
+    flex-direction: column;
+    padding: 0 15px;
+}
+
+
+
+.product-grid-layout {
+    display: grid;
+    gap: 20px;
+    width: 100%;
+    padding: 10px 80px;
+    grid-template-columns: repeat(6, 1fr);
+}
+.product-card {
+    text-decoration: none;
+    border: 1px solid #ffeed7;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #ffeed7;
+    transition: transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+.product-card a {
+    text-decoration:  none;
+}
+.product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 1px rgba(0,0,0,0.1);
+    
+}
+.image-container {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+}
+.image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.product-info {
+    padding: 6px 12px;
+    text-align: center;
+}
+.product-info h6 {
+    font-family: sans-serif;
+    font-size: 13px;
+    color: #333;
+    white-space: nowrap;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin: 0 0 8px 0;
+}
+.product-info p {
+    font-size: 11.5px;
+    color: #848383;
+}
+
+
+
+
+/* Container for page numbers */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0 8px;
+    padding: 0;
+    margin: 0;
+}
+.pagination a {
+    text-decoration: none;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    color: #1a1a1a;
+    padding: 8px 16px;
+    border: 1px solid rgba(26, 26, 26, 0.1);
+    border-radius: 4px;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    min-width: 40px;
+    text-align: center;
+}
+.pagination a.active {
+    background-color: #1a1a1a;
+    color: #ffeed7;
+    border-color: #1a1a1a;
+    font-weight: bold;
+}
+.pagination a:hover:not(.active) {
+    background-color: #ff0000;
+    color: #ffffff;
+    border-color: #ff0000;
+    transform: translateY(-3px);
+}
+.pagination a:first-of-type, 
+.pagination a:last-of-type {
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 12px;
+    font-family: sans-serif;
+}
+
+
+
+
+
+
+.product-card {
+    position: relative;
+}
+
+.product-card button{
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 10;
+    background: transparent;    
+    border: none;
+    border-radius: 50%;
+    padding: 8px;
+    cursor: pointer;
+}
+.product-card button i{
+    color: #ff0000;
+    font-size: 18px;
+}
+
+
+
+
+
+
+
+.cart-empty {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 50px;
+}
+.cart-empty a{
+    color: #ff0000; 
+}
+
+
+
+
+.form-div{
+    padding: 0 60px;
+}
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="password"],
+input[type="date"],
+input[type="number"],
+textarea {
+    width: 100%;
+    padding: 6px 8px;
+    border: 1px solid black;
+    border-radius: 4px;
+    background-color: transparent;
+    box-sizing: border-box;   
+    color: #333; 
+    font-size: 12px;
+    outline: none;
+}
+.sub-btn{
+    border: 1px solid #ff0000;
+    background-color: #ff0000;
+    color: white;
+    font-size: 12px;
+    border-radius: 4px;
+    padding: 6px 14px;
+}
+
+
+
+@media (max-width: 1200px) {
+    .product-grid-layout {
+        grid-template-columns: repeat(4, 1fr);
+        padding: 10px 60px;
+    }
+}
+
+@media (max-width: 900px) {
+    .product-grid-layout {
+        grid-template-columns: repeat(3, 1fr);
+        padding: 10px 40px;
+    }
+}
+
+@media (max-width: 600px) {
+    .product-grid-layout {
+        gap: 10px;
+        grid-template-columns: repeat(2, 1fr);
+        padding: 10px 20px;
+    }
+}
+
+
+@media (max-width: 540px) {
+    .product-info h6 {
+        font-size: 11px;
+    }
+    .pagination {
+        gap: 5px;
+    }
+    .pagination a {
+        padding: 6px 10px;
+        font-size: 14px;
+    }
+}

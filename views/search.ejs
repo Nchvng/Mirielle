@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Search | Mirielle</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="/Home/favicon-32x32.png">
+  <link rel="icon" href="/Home/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.0.2/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet" href="/general.css">
+  <link rel="stylesheet" href="/shop-2.css">
+</head>
+<body>
+  <header id="main-header">
+        <nav id="navbar">
+      <div class="logo-container">
+        <h1 class="gradient-text"><a href="/">Mirielle</a></h1>
+      </div>
+      
+      <div class="end_bx">
+        <ul id="nav-links" class="desktop-only">
+          <li><a href="/" class="menu">Home</a></li>
+          <li><a href="/shop" class="menu">Shop</a></li>
+          <li><a href="/about-us" class="menu active">About</a></li>
+          <li><a href="/contact" class="menu">Contact</a></li>
+        </ul>
+      </div>
+
+
+      <div class="end_bx">
+        <ul id="nav-links" class="desktop-only">
+          <li><a href="/search" class="menu"><i class="fa-solid fa-magnifying-glass"></i></a></li>
+          <li><a href="/cart" class="menu"><i class="fa-solid fa-bag-shopping"></i></a></li>
+          <li><a href="/wishlist"><i class="fa-solid fa-heart"></i></a></li>
+          <% if (user && (user.role === 'admin' || user.role === 'manager')) { %>
+            <li><a href="/admin"><i class="fa-solid fa-user"></i></a></li>
+          <% } else { %>
+            <li><a href="/profile"><i class="fa-solid fa-user"></i></a></li>
+          <% } %>
+        </ul>
+      </div>
+
+      
+        
+        <div class="hide-hamburger">
+          <a href="/search" class="menu"><i class="fa-solid fa-magnifying-glass"></i></a>
+          <div class="hamburger" id="hamburger-menu" onclick="toggleNavDrawer()">
+            <i class="fa-solid fa-bars"></i>
+          </div>
+        </div>
+        </nav>
+    
+    
+        <div class="shop-hero">
+            <div class="hero-content">
+                <span class="eyebrow">EST. 2026</span>
+                <h1 class="main-title">Search</h1>
+                <div class="slider-wrapper">
+                    <h4 class="slide-text">Discover wonderful treasures</h4>
+                </div>
+            </div>
+        </div>
+  </header>
+
+
+
+  <div id="navDrawer" class="navside-drawer">
+    <div class="navdrawer-header">
+      <button onclick="toggleNavDrawer()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="navdrawer-content">
+      <ul class="mobile-nav-list">
+        <li><a href="/"><i class="fa-solid fa-house"></i>  Home</a></li>
+        <li><a href="/shop"><i class="fa-solid fa-bag-shopping"></i>  Shop</a></li>
+        <li><a href="/about-us" class="active"><i class="fa-solid fa-circle-info"></i>  About</a></li>
+        <li><a href="/contact"><i class="fa-solid fa-envelope"></i>  Contact</a></li>
+        <li><a href="/wishlist" class="active"><i class="fa-solid fa-heart"></i>  Wishlist</a></li>
+        <li><a href="/cart"><i class="fa-solid fa-bag-shopping"></i>  Cart</a></li>
+        <% if (user && (user.role === 'admin' || user.role === 'manager')) { %>
+          <li><a href="/admin"><i class="fa-solid fa-user"></i>  Administrator</a></li>        
+        <% } else { %>
+          <li><a href="/profile"><i class="fa-solid fa-user"></i>  Profile</a></li>
+        <% } %>        
+      </ul>
+    </div>
+  </div>
+
+
+
+  <div id="drawerOverlay" class="drawer-overlay"></div>
+
+
+
+
+  <div class="page-main">
+        <div class="form-div">
+          <form action="/search" method="GET" class="mb-5" style="display: flex; gap: 15px;">
+            <input type="text" name="query" placeholder="Search by name, color, type..." value="<%= searchQuery %>" class="form-control">
+            <input type="number" name="minPrice" placeholder="Min $" value="<%= minPrice %>" class="form-control" style="width: 100px;">
+            <input type="number" name="maxPrice" placeholder="Max $" value="<%= maxPrice %>" class="form-control" style="width: 100px;">
+            <button type="submit" class="sub-btn">Search</button>
+        </form>
+        </div>
+
+        <% if (products.length > 0) { %>
+        <div class="product-grid-layout">
+            
+                <% products.forEach((product) => { %>
+                    <div class="product-card">
+                        <a href="/product/<%= product.id %>">
+                            <div class="image-container"><img src="<%= product.image_url %>"></div>
+                            <div class="product-info">
+                                <h6><%= product.name %></h6>
+                                <p>$<%= Number(product.price).toFixed(2) %></p>
+                            </div>
+                        </a>
+                    </div>
+                <% }) %>
+        </div>
+            <% } else if (searchQuery) { %>
+                <div class="cart-empty" style="text-align: center; padding: 50px;">
+                  <h1><i class="fa-solid fa-box-open"></i></h1>
+                  
+                    <p>No results found for <strong>"<%= searchQuery %>"</strong></p>
+                    <p>Try refining your search terms or price range.</p>
+                </div>
+            <% } %>
+        </div>
+    </div>
+
+    
+    
+
+  <div class="section-divider"></div>
+
+
+  <footer>
+    <h1 class="gradient-text"><a href="/">Mirielle</a></h1>
+    <p><a href="/Terms_and_Conditions">Terms and Conditions</a> | <a href="/Privacy_Policy">Privacy Policy</a></p>
+    <p style="color: #848383;">&copy; 2025 Mirielle. All rights reserved</p>
+  </footer>
+
+  <script src="/general.js"></script>
+</body>
+</html>

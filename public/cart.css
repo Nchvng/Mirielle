@@ -1,0 +1,426 @@
+@import url('https://fonts.googleapis.com/css2?family=Arizonia&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&display=swap');
+body{
+    background-color: #ffeed7;
+    font-family: 'Playfair Display', serif;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+
+
+
+
+.cart-page {
+    flex-grow: 1; 
+    display: flex;
+    flex-direction: column;
+    padding: 0 15px;
+}
+/* This allows the table to scroll without breaking the page width */
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch; /* Smooth scrolling on iPhones */
+}
+table{
+    width: 100%; 
+    border-collapse: collapse; 
+    background: #ffeed7; 
+    overflow: hidden;
+    font-family: 'Cormorant Garamond', serif;
+}
+table thead{
+    background: #333; 
+    color: white;
+}
+table thead th{
+    padding: 12px 8px;
+    font-size: 16px;    
+}
+table tbody tr{
+    border-bottom: 1px solid rgba(52, 52, 52, 0.3); 
+    text-align: start;
+    font-size: 14px;    
+}
+table tbody td{
+    padding: 8px 8px;
+    min-height: 60px;
+    height: 100%;
+}
+table tbody img{
+    text-align: start;
+    border-radius: 4px;
+    width: 55px;
+    height: 60px;
+    border: 1px solid rgba(52, 52, 52, 0.3);
+}
+table tbody span{
+    font-weight: serif;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 11px;
+}
+table tbody input{
+    border: 1px solid rgba(52, 52, 52, 0.3);
+    width: 100%;
+    max-width: 400px;
+    border-radius: 4px;
+    padding: 5px;
+    background-color: #ffeed7;
+}
+table tbody button{
+    color: red; 
+    border: none; 
+    background: none; 
+    cursor: pointer; 
+    font-size: 18px;
+    transition: 0.5s ease;
+}
+table tbody button:hover{
+    color: #1a1a1a;
+}
+.checkout{
+    text-align: right; 
+    margin-top: 15px;
+}
+.checkout h2{
+    font-family: 'Arizonia', cursive;
+    font-size: 27px;
+}
+.checkout button{
+    background: #333; 
+    color: white; 
+    padding: 10px 20px; 
+    max-width: 270px;
+    width: 100%;
+    font-size: 18px;
+    text-align: center;
+    border: none; 
+    font-weight: bold; 
+    cursor: pointer; 
+    border-radius: 4px;
+    font-family: 'Cormorant Garamond', serif;
+    transition: 0.5s ease;
+}
+.checkout button:hover{
+    background: #ff0000;
+}
+.cart-empty {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 50px;
+}
+.cart-empty a{
+    color: #ff0000; 
+}
+
+
+
+
+
+.modal-box {    
+    position: fixed; 
+    top: 0; 
+    right: -450px;
+    width: 400px;    
+    height: 100%;
+    background: #ffeed7; 
+    z-index: 3001;
+    transition: 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+    display: flex;
+    flex-direction: column;
+    box-shadow: -10px 0 30px rgba(0,0,0,0.2);
+    padding: 0 20px;
+    overflow: hidden;
+}
+.modal-box.show {
+    right: 0;
+}
+.modal-overlay {
+    display: none;
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%;
+    background: rgba(0,0,0,0.5); 
+    z-index: 1000; 
+    justify-content: center; 
+    align-items: center;
+}
+.modal-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+.modal-form-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+.modal-box .modal-header {
+    height: 60px;
+    display: flex;
+    align-items: end;
+    border-bottom: 1px solid rgba(45, 45, 45, 0.2);
+    margin-bottom: 8px;
+    padding: 0;
+    flex-shrink: 0;
+}
+.table-scroll {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 0;
+}
+.checkout-summary-table th{
+    font-size: 14px; 
+}
+.modal-header h2{
+    font-weight: serif;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 16px;
+}
+.checkout-summary-table{
+    overflow-y: auto;
+}
+.modal-box .modal-footer {
+    padding: 0;
+    background: #ffeed7;
+    border-top: 1px solid rgba(45, 45, 45, 0.2);
+    padding: 10px 0;
+    flex-shrink: 0;
+}
+.payment{
+    display: flex;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+}
+.payment label {
+    font-size: 11px;
+    font-weight: serif;
+    text-transform: uppercase;
+    letter-spacing: 1px;    
+}
+/* Container for the whole image section */
+.image-update-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+/* The 60x60 Box */
+.image-label {
+    position: relative;
+    width: 90px;
+    height: 90px;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 1px solid rgba(0,0,0,0.1);
+    background: #ffeed7;
+    transition: transform 0.3s ease;
+}
+.image-label:hover {
+    transform: scale(1.05);
+}
+.image-label img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+#paymentScreenshot {
+    display: none;
+}
+.image-label .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(164, 164, 164, 0.7);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #333;
+    opacity: 0;
+    transition: opacity 0.05s ease;
+}
+.image-label .overlay i {
+    font-size: 14px;
+    margin-bottom: 2px;
+}
+.image-label .overlay span {
+    font-size: 10px;
+    font-family: sans-serif;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+/* Show overlay on hover */
+.image-label:hover .overlay {
+    opacity: 1;
+}
+.payment-info{    
+    margin-left: 18px;
+    background: #ffeed7; 
+    padding: 0 10px; 
+    border-radius: 8px; 
+    border: 1px dashed #848383;
+    font-size: 14px;
+    line-height: 1;
+    font-family: 'Cormorant Garamond', serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+}
+.payment-info p{
+    margin-bottom: 7px;
+}
+
+.modal-box #modalGrandTotal{
+    font-size: 24px;
+    text-align: center;
+    font-family: "Arizonia", cursive;
+}
+
+
+
+
+
+
+footer {
+    height: 100px;
+    flex-shrink: 0;
+}
+
+
+
+
+
+
+
+
+
+
+@media (max-width: 768px) {
+    .hero-image-side { 
+        display: none; 
+    }
+    .shop-hero { 
+        justify-content: center; 
+        text-align: center; 
+    }
+    .modal-box { 
+        width: 360px;  
+    }
+}
+
+
+
+
+
+
+
+@media (max-width: 540px) {
+
+    .cart-page table {
+        min-width: 540px; 
+    }
+    .table-wrapper::-webkit-scrollbar {
+        height: 4px;
+    }
+    .table-wrapper::-webkit-scrollbar-track {
+        background: #ffeed7;
+        border-radius: 5px;
+    }
+    .table-wrapper::-webkit-scrollbar-thumb {
+        background: #c1c0c0;
+        border-radius: 5px;
+    }
+
+    .table-wrapper::-webkit-scrollbar-thumb:hover {
+        background: #c1c0c0; /* Darker grey on hover */
+    }
+    table thead th{
+        padding: 8px 6px;
+        font-size: 14px; 
+    }
+    table tbody td{
+    padding: 8px 6px;
+    min-height: 50px;
+}
+    table tbody img{
+    width: 45px;
+    height: 50px;
+}
+.checkout{
+    text-align: right; 
+    margin-top: 15px;
+}
+.checkout h2{
+    font-size: 20px;
+}
+.checkout button{
+    padding: 8px 15px; 
+    max-width: 180px;
+    font-size: 13px;
+    height: 30px;
+}
+
+
+
+.cart-empty {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 50px;
+}
+.cart-empty p{
+    font-size: 13px;
+    margin-bottom: 0;
+}
+.cart-empty a{
+    font-size: 14px;
+}
+
+
+
+    .modal-box { 
+        width: 300px;  
+        padding: 0 10px;
+    }
+    .modal-box .modal-header{
+        height: 50px;
+        margin-bottom: 8px;
+    }
+    .modal-header h2{
+        font-size: 12.5px;
+    }
+    .payment-info{
+        padding: 5px;
+    }
+    .modal-box #modalGrandTotal{
+        font-size: 20px;
+    }
+    .modal-btns button{
+        height: 30px;
+        font-size: 13px;
+    }
+    .modal-btns .btn-cancel { 
+        margin-top: 4px;
+    }
+}

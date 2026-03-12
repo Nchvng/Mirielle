@@ -1,0 +1,327 @@
+@import url('https://fonts.googleapis.com/css2?family=Arizonia&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap');
+
+
+
+*{
+    margin: 0;
+    padding: 0; 
+}
+::-webkit-scrollbar{
+    width: 5px;
+} 
+::-webkit-scrollbar-thumb{
+    background: #ff0000;
+    border-radius: 5px;
+}
+body{
+    background-color: #ffeed7;
+    color: #333;
+    font-family: 'Playfair Display', serif;
+    overflow-x: hidden;
+}
+
+
+.register-container{
+    width: 100%;
+    background-color: #ffeed7;
+    min-height: 100vh;
+    padding: 0 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center; 
+}
+.register-container .register{  
+    display: flex;
+    justify-content: space-between;  
+    max-width: 768px;
+    width: 100%;
+    height: auto;
+    padding: 60px 20px;    
+    border-radius: 6px;
+    border: none;
+}
+.register-container .register form {
+    background:transparent;
+    padding-right: 20px;
+    align-self: center;
+    width: 65%;
+    border-radius: 4px;
+} 
+.register-container .register form h1{
+    font-size: 3rem;
+    color: #ff0000;
+    margin-bottom: 0.5rem;
+    font-weight: 900;
+    text-align: center;
+    font-family: "Arizonia", cursive;
+    display: none;
+} 
+.links{
+    display: flex; 
+    justify-content:center;
+}
+.register-container .register form p{
+    font-size: 12px;
+    text-align: center;
+    margin-top: 10px;    
+}
+.register-container .register form .phrase{
+    display: none;
+}
+.register-container .register form a{
+    color: #ff0000;
+    text-decoration: none;
+    transition: 0.5s ease;
+}
+.register-container .register form a:hover{
+    font-size: 13px;
+} 
+.register-container .register label {
+    margin-bottom: 4px;
+    font-size: 11px;
+    font-weight: serif;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="password"],
+input[type="date"],
+textarea {
+    width: 100%;
+    padding: 6px 8px;
+    border: 1px solid #ff0000;
+    border-radius: 4px;
+    background-color: transparent;
+    box-sizing: border-box;
+    margin-bottom: 6px;    
+    color: #333; 
+    font-size: 12px;
+    outline: none;
+}
+input[type="text"]:hover, 
+input[type="text"]:focus,
+textarea:hover,
+textarea:focus {
+    border-color: #333;
+    color: #333;
+    transition: all 0.3s ease;
+}
+
+
+/* Removes the calendar icon from Chrome, Edge, and Safari */
+input[type="date"]::-webkit-calendar-picker-indicator {
+    display: none;
+    -webkit-appearance: none;
+}
+
+/* Removes the icon from Firefox */
+input[type="date"] {
+    appearance: none;
+    -moz-appearance: textfield;
+}
+input::placeholder {
+    color: #333;
+    font-size: 12px;
+}
+
+
+input[type="date"]::-webkit-datetime-edit {
+    color: #333;
+    font-size: 12px;
+}
+
+
+input[type="date"]:focus::-webkit-datetime-edit,
+input[type="date"]:valid::-webkit-datetime-edit {
+    font-size: 12px;
+    color: #333;
+}
+
+input[type="date"]::-webkit-datetime-edit-fields-wrapper {
+    background: transparent;
+}
+
+
+.register-container .register form button{
+    width: 100%;
+    padding: 6px;
+    border: 2px solid #ff0000;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 4px;
+    color: white;
+    background-color: #ff0000;
+    transition: 0.5s ease;
+    margin-top: 12px;
+}
+.register-container .register form button:hover{
+    background-color: #333;
+    border: 2px solid #333;
+}
+.disapp{
+    display: none;
+}
+.register-container .register .sign{
+    width: 35%;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.register-container .register .sign h1{
+    font-size: 3rem;
+    color: #ff0000;
+    margin-bottom: 0.5rem;
+    font-weight: 900;
+    text-align: center;
+    font-family: "Arizonia", cursive;
+}
+.register-container .register .sign p{
+    font-size: 13px;
+}
+.register-container .register .sign a{
+    color: #ff0000;
+    text-decoration: none;
+    transition: 0.5s ease;
+    font-size: 14px;
+}
+.register-container .register .sign a:hover{
+    font-size: 15px;
+}
+.iti__selected-flag {
+    color: #333 !important; /* Change flag background */
+}
+.iti__country-list {
+    background-color: white !important; /* Change background color to black */
+    border: none !important; /* Change country list border */
+    border-radius: 10px !important; /* Change country list background */
+    color: black;
+}
+.iti__country {
+    color: #333; /* Change text color to #ff0000 green */
+    font-size: 12px;
+}
+/* Optional: Change the hover color for better visibility */
+.iti__country:hover {
+    background-color: rgba(255, 255, 255, 0.1); /* Lighten on hover */
+}
+.message {
+    text-align: center;
+    font-size: 14px;
+}
+.icon {
+    font-size: 50px;
+    color: #ff0000;
+    margin-bottom: 20px;
+    border: 2px solid #ff0000;
+    border-radius: 50%;
+    padding: 20px;
+    font-family: "Arizonia", cursive;
+}
+
+
+
+/*//////////////////////////////////////////
+//////////////////////////////////////////
+//////////////////////////////////////////
+/////////////////////////////////////////
+//////////////////////////////////////*/
+@media(max-width: 650.8px){ 
+    .register-container .register{  
+    padding: 30px 20px;    
+}   
+    .register-container .register .sign{
+        display: none;
+    }
+    .register-container .register form{
+        width: 100%;
+        padding-right: 0px;
+    }    
+    .register-container .register form h1{
+        display: block;
+    } 
+    .register-container .register form p{
+        display: block;
+    }
+    .links{
+        justify-content:space-between;
+    }
+    .register-container .register form .phrase{
+        display: block;
+    }
+}
+
+
+
+/*//////////////////////////////////////////
+//////////////////////////////////////////
+//////////////////////////////////////////
+/////////////////////////////////////////
+//////////////////////////////////////*/
+@media(max-width: 450.8px){  
+    .register-container{
+        padding: 30px 10px;
+    }
+    .register-container .register{  
+        padding: 10px;    
+    }
+    input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="password"],
+input[type="number"],
+textarea {
+    width: 100%;
+    padding: 5px 8px;
+    margin-bottom: 2px;
+    font-size: 12px;
+}
+
+}
+
+
+
+/*//////////////////////////////////////////
+//////////////////////////////////////////
+//////////////////////////////////////////
+/////////////////////////////////////////
+//////////////////////////////////////*/
+@media(max-width: 350.8px){  
+    .register-container .register form .flipping{
+        display: block;           
+    } 
+    .register-container .register form .flipping .flip1{
+        width: 100%;
+    }
+    .register-container .register form .flipping .flip2{
+        width: 100%;
+        padding-left: 0px;
+        margin-top: 4px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .register-container .register form .flipping .flip2 img{
+        width: 180px;
+        height: 200px;    
+        display: flex;
+        justify-content: center;
+    }
+    .national{
+        width: 100%;
+    }
+}
+
+
+
+
+
+
+@media(max-width: 319.8px){
+    body{
+        display: none;
+    }
+}

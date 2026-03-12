@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= product.name %> | Mirielle</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="/Home/favicon-32x32.png">
+    <link rel="icon" href="/Home/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.0.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="/general.css">
+    <link rel="stylesheet" href="/product.css">
+</head>
+<body>
+  <header id="main-header">
+    <nav id="navbar">
+      <div class="logo-container">
+        <h1 class="gradient-text"><a href="/">Mirielle</a></h1>
+      </div>
+      
+      <div class="end_bx">
+        <ul id="nav-links" class="desktop-only">
+          <li><a href="/" class="menu">Home</a></li>
+          <li><a href="/shop" class="menu active">Shop</a></li>
+          <li><a href="/about-us" class="menu">About</a></li>
+          <li><a href="/contact" class="menu">Contact</a></li>
+        </ul>
+      </div>
+
+ 
+      <div class="end_bx">
+        <ul id="nav-links" class="desktop-only">
+          <li><a href="/search" class="menu"><i class="fa-solid fa-magnifying-glass"></i></a></li>
+            <li><a href="/cart" class="menu"><i class="fa-solid fa-bag-shopping"></i></a></li>
+            <li><a href="/wishlist"><i class="fa-solid fa-heart"></i></a></li>
+            <% if (user && (user.role === 'admin' || user.role === 'manager')) { %>
+               <li><a href="/admin"><i class="fa-solid fa-user"></i></a></li>
+            <% } else { %> 
+                <li><a href="/profile"><i class="fa-solid fa-user"></i></a></li>
+            <% } %>
+        </ul>
+      </div>
+
+
+      
+        
+        <div class="hide-hamburger">
+          <a href="/search" class="menu"><i class="fa-solid fa-magnifying-glass"></i></a>
+          <div class="hamburger" id="hamburger-menu" onclick="toggleNavDrawer()">
+            <i class="fa-solid fa-bars"></i>
+          </div>
+        </div>
+    </nav>
+  </header>
+
+
+
+    <div id="navDrawer" class="navside-drawer">
+        <div class="navdrawer-header">
+            <button onclick="toggleNavDrawer()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="navdrawer-content">
+            <ul class="mobile-nav-list">
+                <li><a href="/"><i class="fa-solid fa-house"></i>  Home</a></li>
+                <li><a href="/shop" class="active"><i class="fa-solid fa-bag-shopping"></i>  Shop</a></li>
+                <li><a href="/about-us"><i class="fa-solid fa-circle-info"></i>  About</a></li>
+                <li><a href="/contact"><i class="fa-solid fa-envelope"></i>  Contact</a></li>
+                <li><a href="/wishlist"><i class="fa-solid fa-heart"></i>  Wishlist</a></li>
+                <li><a href="/cart"><i class="fa-solid fa-bag-shopping"></i>  Cart</a></li>
+                <% if (user && (user.role === 'admin' || user.role === 'manager')) { %>
+    <li><a href="/admin"><i class="fa-solid fa-user"></i> Administrator</a></li>
+<% } else if (user) { %>
+    <li><a href="/profile"><i class="fa-solid fa-user"></i> Profile</a></li>
+<% } %>
+            </ul>
+        </div>
+    </div>
+
+
+
+    <div class="product-container">
+        <div class="product-image">
+            <img src="<%= product.image_url %>">
+        </div>
+
+        <div class="product-info">
+            <h1><%= product.name %></h1>
+            <p class="type"><%= product.type %> | <%= product.gender %> | <%= product.color %></p>
+            <div class="description-trigger" onclick="toggleDescriptionDrawer()">
+                <p class="description"><%= product.description %></p>
+            </div>
+            
+
+
+            <div id="descriptionDrawer" class="side-drawer">
+                <div class="drawer-header">
+                    <h4>Product Story</h4>
+                    <button class="close-btn" onclick="toggleDescriptionDrawer()"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="drawer-content full-story">
+                    <h1><%= product.name %></h1>
+                    <p class="type"><%= product.type %> | <%= product.gender %> | <%= product.color %></p>
+                    <div class="story-text"><%= product.description %></div>
+                </div>
+            </div>
+            
+            
+           
+            <div class="price-review">
+                <h3 id="display-price" class="price">$<%= Number(product.price).toFixed(2) %></h3>
+                
+                <div class="rating-trigger" onclick="toggleSidebar()">
+                    <div class="trigger-stars">
+                        <% const rating = Number(stats.avgRating || 0); %>
+                        <% for(let i = 1; i <= 5; i++) { %>
+                            <% if (i <= Math.floor(rating)) { %>
+                                <i class="fa-solid fa-star gold-star"></i>
+                            <% } else if (i === Math.ceil(rating) && rating % 1 !== 0) { %>
+                                <i class="fa-solid fa-star-half-stroke gold-star"></i>
+                            <% } else { %>
+                                <i class="fa-regular fa-star gold-star"></i>
+                            <% } %>
+                        <% } %>
+                    </div>
+                    
+                    <p>
+                        <%= stats.totalReviews || 0 %> 
+                        <%= stats.totalReviews === 1 ? 'review' : 'reviews' %>
+                    </p>
+                </div>
+            </div>
+            
+            
+            <div id="reviewSidebar" class="side-drawer">
+                <div class="drawer-header">
+                    <h4>Product Reviews</h4>
+                    <button class="close-btn" onclick="toggleSidebar()"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                
+                <div class="drawer-content">
+                    <div class="sidebar-stats">
+                        <% for(let i = 1; i <= 5; i++) { %>
+                            <% if (i <= Math.floor(rating)) { %>
+                                <i class="fa-solid fa-star gold-star"></i>
+                            <% } else if (i === Math.ceil(rating) && rating % 1 !== 0) { %>
+                                <i class="fa-solid fa-star-half-stroke gold-star"></i>
+                            <% } else { %>
+                                <i class="fa-regular fa-star gold-star"></i>
+                            <% } %>
+                        <% } %>
+
+            
+                       <% if (user && !hasRated) { %>
+                       <div class="sidebar-stars-input">
+                            <p><i>Tap to rate:</i></p>
+                                <div class="star-row">
+                                    <% [1,2,3,4,5].forEach(num => { %>
+                                        <button class="star-btn" onclick="submitRating(<%= num %>)"><i class="fa-solid fa-star gold-star"></i></button>
+                                    <% }) %>
+                                </div>
+                            </div>
+                        <% } %>
+                    </div>
+
+
+                    <div id="review-list">
+                        <% allReviews.forEach(rev => { %>
+                            <div class="review-item user-review" data-rev-id="<%= rev.id %>" data-owner="<%= rev.user_id == (user ? user.id : 0) %>">
+                                <p class="rock"><i><%= rev.firstname || 'Anonymous' %></i></p>
+                                <p class="rope"><%= rev.comment %></p>
+                                <p class="rude"><i><%= new Date(rev.created_at).toLocaleDateString() %></i></p>
+                            </div>
+                        <% }) %>
+                    </div>
+                </div>
+
+                <div class="drawer-footer">
+                    <% if (user) { %>
+                        <div class="input-group">
+                            <textarea id="review-text" maxlength="250" placeholder="Write a review..."></textarea>
+                            <button onclick="submitReview()" class="post-btn">
+                                <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </div>
+                        <div id="char-counter">0/250</div>
+                    <% } %>
+                </div>
+            </div>
+
+
+
+            <div class="similar-products-wrapper">
+                <div class="carousel-container">
+                    <button class="scroll-arrow left" id="left-arrow" onclick="scrollCarousel(-1)" style="display: none;">&laquo;</button>
+        
+                    <div class="movie_bx_1" id="similar-carousel" onscroll="updateArrows()">
+                        <% similar.forEach(item => { %>
+                            <a href="/product/<%= item.id %>" class="product-card">
+                    <div class="image-container">
+                        <img src="<%= item.image_url %>">
+                    </div>
+                    <div class="item-details">
+                        <h6><%= item.name %></h6>
+                        <p>$<%= Number(item.price).toFixed(2) %></p>
+                    </div>
+                </a>
+            <% }) %>
+        </div>
+        
+        <button class="scroll-arrow right" id="right-arrow" onclick="scrollCarousel(1)">&raquo;</button>
+    </div>
+            </div>
+            
+
+            
+            
+            <div id="drawerOverlay" class="drawer-overlay"></div>
+ 
+
+            
+            <div class="purchase-section">
+                <div class="purchase-controls">
+                    <% if (product.stock_quantity > 0) { %>
+                        <input type="number" id="qty" value="1" min="1" max="<%= product.stock_quantity %>">
+                        <button id="add-to-cart-btn" data-id="<%= product.id %>"><i class="fa-solid fa-cart-shopping"></i> Add to Cart</button>
+                    <% } else { %>
+                        <div class="out-of-stock-label">OUT OF STOCK</div>
+                    <% } %>
+                    
+                    <button id="wishlist-btn" class="<%= inWishlist ? 'active' : '' %>" onclick="toggleWishlist('<%= product.id %>')">
+                        <i class="<%= inWishlist ? 'fa-solid' : 'fa-regular' %> fa-heart"></i>
+                        <span id="wishlist-text"><%= inWishlist ? 'Remove from Wishlist' : 'Add to Wishlist' %></span>
+                    </button>
+                </div>
+                
+                
+                <div class="stock-error">
+                    <% if (product.stock_quantity > 0) { %>
+                        <p id="stock-warning"><i>Only <%= product.stock_quantity %> left!</i></p>
+                    <% } %>
+                    <div id="cart-message"></div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+
+
+
+    <div class="section-divider"></div>
+    
+
+
+    <footer>
+        <h1 class="gradient-text"><a href="/">Mirielle</a></h1>
+        <p><a href="/Terms_and_Conditions">Terms and Conditions</a> | <a href="/Privacy_Policy">Privacy Policy</a></p>
+        <p style="color: #848383;;">&copy; 2025 Mirielle. All rights reserved</p>
+    </footer>
+
+ 
+
+    <% if (user && (user.role === 'admin' || user.role === 'manager')) { %>
+        <button class="admin-trigger-btn" id="adminBtn"><i class="fa-solid fa-pen"></i></button>
+
+
+        <div class="overlay" id="adminOverlay"></div>
+               
+        
+        <div class="popup-box" id="adminPopup">
+            <div class="popup-header">
+                <h2 style="margin-top: 0;">Edit Product</h2>
+                <button id="closeAdmin"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            
+            
+            <form action="/admin/product/<%= product.id %>" method="POST" enctype="multipart/form-data">                
+                <label>Product Name</label>
+                <input type="text" name="name" value="<%= product.name %>" required />
+          
+                
+                <div  class="picture-stock-price">
+                    <div>
+                        <label>Product Image</label>
+                        <div class="image-update-container">
+                            <label for="productImage" class="image-label">
+                                <img src="<%= product.image_url %>" id="image-preview" alt="Product">
+                                <div class="overlay">
+                                    <i class="fa-solid fa-camera"></i>
+                                    <span>Edit</span>
+                                </div>
+                            </label>
+                            
+                            <input type="file" name="productImage" id="productImage" accept="image/*" onchange="previewNewImage(this)" />
+                        </div>
+                    </div>
+
+                    <div class="stock-price">
+                        <label>Price</label>
+                        <input type="number" name="price" value="<%= product.price %>" step="0.01" required />
+
+                        <label>Stock</label>
+                        <input type="number" name="stock_quantity" value="<%= product.stock_quantity %>" required />
+                        
+                        <label>Type</label>
+                        <input type="text" name="type" value="<%= product.type %>" required />
+                    </div>
+                </div>
+
+
+                <label>Gender</label>
+                <input type="text" name="gender" value="<%= product.gender %>" required />
+
+                
+                <label>Color</label>
+                <input type="text" name="color" value="<%= product.color %>" required />
+            
+                <label>Description</label>
+                <textarea name="description" rows="4"><%= product.description %></textarea>
+            
+                <button type="submit" class="btn-update">Update Product</button>
+            </form>
+            
+            <button class="btn-delete-trigger" id="deleteTrigger">Delete Product</button>       
+        
+        </div>
+        
+
+        <div id="deleteConfirmation" class="delete-confirm modal">  
+            <h3>Delete Product?</h3>           
+            <p>Are you sure you want to delete this item? All orders of this item will be deleted</p>
+            <div class="modal-btns">
+                <button id="confirmDelete" class="btn-yes btn-cancel">Yes, Delete</button>
+                <button id="cancelDelete" class="btn-no btn-confirm">Cancel</button>
+            </div>
+        </div>
+        
+        
+        <script> 
+            const adminBtn = document.getElementById('adminBtn');
+            const adminPopup = document.getElementById('adminPopup');
+            const adminOverlay = document.getElementById('adminOverlay');
+            const closeAdmin = document.getElementById('closeAdmin');
+            const deleteTrigger = document.getElementById('deleteTrigger');
+            const deleteConfirm = document.getElementById('deleteConfirmation');
+
+    // Function to open Admin Drawer
+    adminBtn.onclick = () => { 
+        adminPopup.classList.add('show'); 
+        adminOverlay.classList.add('show'); 
+        document.body.classList.add('no-scroll');
+    };
+
+    // Function to close Admin Drawer
+    const closeAllAdmin = () => {
+        adminPopup.classList.remove('show'); 
+        adminOverlay.classList.remove('show'); 
+        deleteConfirm.style.display = 'none';
+        document.body.classList.remove('no-scroll');
+    };
+
+    closeAdmin.onclick = closeAllAdmin;
+
+    // Delete Logic
+    deleteTrigger.onclick = () => { deleteConfirm.style.display = 'block'; };
+    document.getElementById('cancelDelete').onclick = () => { deleteConfirm.style.display = 'none'; };
+    
+    document.getElementById('confirmDelete').onclick = () => {
+        window.location.href = `/admin/product/delete/<%= product.id %>`;
+    };
+
+    // Image Preview Logic (as we discussed before)
+    function previewNewImage(input) {
+        if (input.files && input.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('image-preview').setAttribute('src', e.target.result);
+            };
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+        </script>
+    <% } %>
+    
+
+    <script src="/general.js"></script>
+    <script>
+        function toggleDescriptionDrawer() {
+            const drawer = document.getElementById('descriptionDrawer');
+            const overlay = document.getElementById('drawerOverlay');
+    
+            drawer.classList.toggle('open');
+            overlay.classList.toggle('active');
+        }
+
+
+        function closeAllDrawers() {
+    // Remove 'open' from all drawers
+    document.querySelectorAll('.side-drawer').forEach(drawer => {
+        drawer.classList.remove('open');
+    });
+    
+    // Hide the overlay
+    document.getElementById('drawerOverlay').classList.remove('active');
+    
+    // Also unlock body scroll if you added that logic earlier
+    document.body.classList.remove('no-scroll');
+}
+
+
+        const basePrice = <%= product.price %>;
+        const qtyInput = document.getElementById('qty');
+        const priceDisplay = document.getElementById('display-price');
+        const addToCartBtn = document.getElementById('add-to-cart-btn');
+
+        if (qtyInput) {
+            qtyInput.addEventListener('input', () => {
+                const total = (basePrice * qtyInput.value).toFixed(2);
+                priceDisplay.innerText = `$${total}`;
+            });
+        }
+
+
+        if (addToCartBtn) {
+            addToCartBtn.addEventListener('click', async () => {
+                const productId = addToCartBtn.getAttribute('data-id');
+                const quantity = qtyInput.value;
+                const messageBox = document.getElementById('cart-message');
+
+                addToCartBtn.innerText = "Adding...";
+                addToCartBtn.disabled = true;
+
+                try {
+                    const response = await fetch('/cart/add', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ productId, quantity })
+                    });
+                    const result = await response.json();
+                    if (result.success) {
+                        // Reloading so the stock count updates in the UI
+                        location.reload();
+                    } else {
+                        messageBox.style.color = "red";
+                        messageBox.innerText = result.message || "Error adding to cart.";
+                        addToCartBtn.innerText = "Add to Cart";
+                        addToCartBtn.disabled = false;
+                    }
+                } catch (err) {
+                    messageBox.innerText = "Server error.";
+                    addToCartBtn.innerText = "ADD TO CART";
+                    addToCartBtn.disabled = false;
+                }
+            });
+        }
+
+
+        async function toggleWishlist(productId) {
+            const btn = document.getElementById('wishlist-btn');
+            const text = document.getElementById('wishlist-text');
+            const icon = btn.querySelector('i');
+            const messageBox = document.getElementById('cart-message');
+
+
+            try {
+                const response = await fetch('/api/wishlist/toggle', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ productId })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    if (result.added) {
+                        btn.classList.add('active');
+                        text.innerText = "Remove from Wishlist";
+                        icon.classList.replace('fa-regular', 'fa-solid');
+                    } else {
+                        btn.classList.remove('active');
+                        text.innerText = "Add to Wishlist";
+                        icon.classList.replace('fa-solid', 'fa-regular');
+                    }
+                } else {
+                    messageBox.style.color = "red";
+                    messageBox.innerText = result.message || "Please login to manage your wishlist.";
+                    addToCartBtn.disabled = false;
+                }
+            } catch (err) {
+                console.error("Wishlist error:", err);
+            }
+        }
+
+        
+        async function submitRating(score) {
+            try {
+                const response = await fetch('/api/rate', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ productId: '<%= product.id %>', rating: score })
+                });
+                const data = await response.json();
+                if(data.success) { location.reload(); } else { alert(data.message || "Rating failed."); }
+            } catch (err) { alert("Error connecting to server."); }
+        }
+
+       
+        async function submitReview() {
+            const text = document.getElementById('review-text').value;
+            if(!text.trim()) return alert("Please write something first!");
+            try {
+                const response = await fetch('/api/review', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ productId: '<%= product.id %>', comment: text })
+                });
+                const data = await response.json();
+                if(data.success) {
+                    location.reload();
+                }
+            } catch (err) { alert("Error posting review."); }
+        }
+
+
+        
+        /*REVIEW TOGGLE*/
+        function toggleSidebar() {
+            const drawer = document.getElementById('reviewSidebar');
+            const overlay = document.getElementById('drawerOverlay');
+            
+            drawer.classList.toggle('open');
+            overlay.classList.toggle('active');
+        }
+        
+        // Update submitReview
+        async function submitReview() {
+            const text = document.getElementById('review-text').value;
+            const productId = "<%= product.id %>";
+            if (!text.trim()) return;
+            
+            try {                
+                const response = await fetch('/api/review', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ productId, comment: text })
+                });
+                
+                const result = await response.json();
+                if (result.success) {
+                    location.reload(); // Quickest way to update the sidebar list
+                    }
+                } catch (err) {
+                    console.error("Error posting review:", err);
+                }
+            }
+            
+            const reviewInput = document.getElementById('review-text');
+            const counterDisplay = document.getElementById('char-counter');
+            
+            if (reviewInput) {
+                reviewInput.addEventListener('input', () => {
+                    const currentLength = reviewInput.value.length;
+                    counterDisplay.innerText = `${currentLength}/250`;
+                    
+                    // Visual warning: turns red when they hit the limit
+                    if (currentLength >= 250) {
+                        counterDisplay.style.color = "#ff0000";
+                        counterDisplay.style.fontWeight = "bold";
+                    } else {
+                        counterDisplay.style.color = "#848383";
+                        counterDisplay.style.fontWeight = "normal";
+                    }
+                });
+            }   
+    
+        
+function scrollCarousel(direction) {
+    const carousel = document.getElementById('similar-carousel');
+    // Scroll by the width of the visible container
+    const scrollAmount = carousel.clientWidth * 0.8; 
+    
+    carousel.scrollBy({
+        left: direction * scrollAmount,
+        behavior: 'smooth'
+    });
+}
+
+function updateArrows() {
+    const carousel = document.getElementById('similar-carousel');
+    const leftArrow = document.getElementById('left-arrow');
+    const rightArrow = document.getElementById('right-arrow');
+
+    // 1. Check the Left side (Start)
+    if (carousel.scrollLeft <= 5) {
+        leftArrow.style.display = 'none';
+    } else {
+        leftArrow.style.display = 'flex';
+    }
+
+    // 2. Check the Right side (End)
+    // We check if (current scroll + visible width) is close to (total width)
+    const isAtEnd = carousel.scrollLeft + carousel.clientWidth >= carousel.scrollWidth - 10;
+    
+    if (isAtEnd) {
+        rightArrow.style.display = 'none';
+    } else {
+        rightArrow.style.display = 'flex';
+    }
+}
+
+    </script>
+</body>
+</html>

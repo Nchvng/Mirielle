@@ -1,0 +1,510 @@
+    <!DOCTYPE html>
+<html>
+<head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Administrator | Mirielle</title>
+        <link rel="icon" type="image/png" sizes="32x32" href="/Home/favicon-32x32.png">
+        <link rel="icon" href="/Home/favicon.ico" type="image/x-icon">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.0.2/css/bootstrap.min.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+        <link rel="stylesheet" href="/general.css">
+        <link rel="stylesheet" href="/admin.css">
+</head>
+<body>
+    <header id="main-header">
+        <nav id="navbar">
+            <div class="logo-container">
+                <h1 class="gradient-text"><a href="/">Mirielle</a></h1>
+            </div>
+      
+            <div class="end_bx">
+                <ul id="nav-links" class="desktop-only">
+                    <li><a href="/" class="menu">Home</a></li>
+                    <li><a href="/shop" class="menu">Shop</a></li>
+                    <li><a href="/about-us" class="menu">About</a></li>
+                    <li><a href="/contact" class="menu">Contact</a></li>
+                </ul>
+            </div>
+            
+            
+            <div class="end_bx">
+                <ul id="nav-links" class="desktop-only">
+                    <li><a href="/search" class="menu"><i class="fa-solid fa-magnifying-glass"></i></a></li>
+                    <li><a href="/cart" class="menu"><i class="fa-solid fa-bag-shopping"></i></a></li>
+                    <li><a href="/wishlist" class="menu"><i class="fa-solid fa-heart"></i></a></li>
+                    <li><a href="/admin" class="menu active"><i class="fa-solid fa-user"></i></a></li>
+                </ul>
+            </div>
+            
+            
+            <div class="hide-hamburger">
+                <a href="/search" class="menu"><i class="fa-solid fa-magnifying-glass"></i></a>
+                <div class="hamburger" id="hamburger-menu" onclick="toggleNavDrawer()">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+
+
+    <div id="navDrawer" class="navside-drawer">
+        <div class="navdrawer-header">
+            <button onclick="toggleNavDrawer()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="navdrawer-content">
+            <ul class="mobile-nav-list">
+                <li><a href="/"><i class="fa-solid fa-house"></i>  Home</a></li>
+                <li><a href="/shop"><i class="fa-solid fa-bag-shopping"></i>  Shop</a></li>
+                <li><a href="/about-us"><i class="fa-solid fa-circle-info"></i>  About</a></li>
+                <li><a href="/contact"><i class="fa-solid fa-envelope"></i>  Contact</a></li>
+                <li><a href="/wishlist"><i class="fa-solid fa-heart"></i>  Wishlist</a></li>
+                <li><a href="/cart"><i class="fa-solid fa-bag-shopping"></i>  Cart</a></li>
+                <li><a href="/admin" class="active"><i class="fa-solid fa-user"></i>  Administrator</a></li>
+            </ul>
+        </div>
+    </div>
+
+
+ 
+    <div class="admin-container">
+        <div class="admin-card">
+            <h3><i class="fa-solid fa-plus"></i> Add New Jewelry Piece</h3>
+            <form action="/admin/add-product" method="POST" enctype="multipart/form-data">
+                <div class="container-input">
+                    <input type="text" name="name" class="form-control" placeholder="Product Name" required>
+
+                    <input type="text" name="color" class="form-control" placeholder="Color" required>
+
+                    <div class="admin-flex">
+                        <input type="number" name="price" class="form-control" placeholder="Price ($)" required>
+                        <input type="number" name="stock" class="form-control" placeholder="Stock Qty">
+                    </div>                       
+                    
+                    <select name="type" class="form-select">
+                        <option value="Necklaces">Necklaces</option>
+                        <option value="Watches">Watches</option>
+                        <option value="Rings">Rings</option> 
+                        <option value="Broaches">Broaches</option>
+                        <option value="Cufflinks">Cufflinks</option>
+                        <option value="Earrings">Earrings</option>
+                        <option value="Bracelets">Bracelets</option>
+                        <option value="Glasses">Glasses</option>
+                    </select>                    
+            
+                    <select name="gender" class="form-select">
+                        <option value="Female">Female</option>
+                        <option value="Male">Male</option>
+                        <option value="Unisex">Unisex</option>
+                    </select>
+                    
+                    <textarea name="description" class="form-control" placeholder="Description"></textarea>            
+                </div>
+
+                
+                <div class="image-submit">
+                    <div class="image-update-container">
+                        <label for="productImage" class="image-label">
+                            <img src="/Home/placeholder-product.jpg" id="image-preview">
+                            <div class="overlay">
+                                <i class="fa-solid fa-camera"></i>
+                                <span>Edit</span>
+                            </div>
+                        </label>
+                        
+                        <input type="file" name="productImage" id="productImage" class="form-control" accept="image/*" onchange="previewNewImage(this)" />
+                    </div>
+                    
+                    <button type="submit">Insert Product</button>
+                </div>          
+            </form>
+        </div>
+
+
+        <div class="admin-card">
+            <h3><i class="fa-regular fa-clock"></i> Pending Orders</h3>            
+            <div class="table-wrapper">
+                <table id="pendingTable">
+                    <thead>
+                        <tr>
+                            <th>Customer</th>
+                            <th>Transaction ID</th>
+                            <th>QTotal</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="pendingTableBody">
+                        <% Object.values(grouped).forEach(order => { %>
+                            <tr onclick="openDrawer('<%= order.transaction_id %>')" style="cursor:pointer;">
+                                <td>
+                                    <strong><%= order.firstname %> <%= order.lastname %></strong><br>
+                                    <small class="text-muted"><%= order.number %></small><br>
+                                </td>
+                                <td><%= order.transaction_id %></td> <td>$<%= Number(order.total_bill).toFixed(2) %></td>
+                                <td><%= new Date(order.created_at).toLocaleDateString() %> <%= new Date(order.created_at).toLocaleTimeString() %></td>
+                            </tr>
+                    
+                            <form id="form-COMPLETED-<%= order.transaction_id %>" action="/admin/update-order/<%= order.transaction_id %>/COMPLETED" method="POST" style="display:none;"></form>
+                            <form id="form-CANCELLED-<%= order.transaction_id %>" action="/admin/update-order/<%= order.transaction_id %>/CANCELLED" method="POST" style="display:none;"></form>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+            <input type="text" class="search-bar" onkeyup="filterTable(this, 'pendingTableBody')" placeholder="Search orders...">
+        </div>
+
+
+        <div class="admin-card">
+            <h3><i class="fa-solid fa-clock-rotate-left"></i> Transaction History</h3>           
+            <div class="table-wrapper">
+                <table id="historyTable">
+                    <thead>
+                        <tr>
+                            <th>Customer</th>
+                            <th>Transaction ID</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyTableBody">
+                        <% Object.values(transactions).forEach(order => { %>
+                            <tr onclick="openDrawer('<%= order.transaction_id %>')" style="cursor:pointer;">
+                                <td>
+                                    <strong><%= order.firstname %> <%= order.lastname %></strong><br>
+                                    <small class="text-muted"><%= order.number %></small>
+                                </td>
+                                <td><%= order.transaction_id %></td>
+                                <td>$<%= Number(order.total_bill).toFixed(2) %></td>
+                                <td>
+                                    <span class="badge <%= order.status === 'COMPLETED' ? 'bg-success' : 'bg-danger' %>">
+                                        <%= order.status %>
+                                    </span>
+                                </td>
+                                <td>
+                                    <strong><%= new Date(order.updated_at).toLocaleString() %> <%= new Date(order.updated_at).toLocaleTimeString() %></strong><br>
+                                    <small class="text-muted"><%= new Date(order.created_at).toLocaleDateString() %> <%= new Date(order.created_at).toLocaleTimeString() %></small>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+            <input type="text" class="search-bar" onkeyup="filterTable(this, 'historyTableBody')" placeholder="Search history...">
+        </div>
+
+
+        <div class="admin-card">
+            <h3><i class="fa-solid fa-users"></i> Registered Users</h3>
+            <div class="table-wrapper">
+                <table id="userTable">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Contact Info</th>
+                            <th>Address</th>
+                            <th>Satus</th>
+                            <th>Current Role</th>
+                        </tr>
+                    </thead>
+                    <tbody id="userTableBody">
+                        <% userList.forEach(registeredUser => { %>
+                            <tr>
+                                <td><strong><%= registeredUser.firstname %> <%= registeredUser.lastname %></strong></td>
+                                <td>
+                                    <small><%= registeredUser.email %></small><br>
+                                    <small class="text-muted"><%= registeredUser.number %></small>
+                                </td>
+                                <td><%= registeredUser.address %></td>
+                                <td>
+                                    <% if (registeredUser.access !== 'admin') { %>
+                                        <% if (registeredUser.account_status === 'LOCKED') { %>
+                                            <form action="/admin/unlock-user/<%= registeredUser.id %>" method="POST">
+                                                <button type="submit" class="badge">Unlock Account</button>
+                                            </form>
+                                        <% } else { %>
+                                            <form action="/admin/lock-user/<%= registeredUser.id %>" method="POST">
+                                                <button type="submit" class="badge">Lock Account</button>
+                                            </form>
+                                        <% } %>
+                                    <% } else { %>
+                                        <span class="badge badge-secondary">Admin (Protected)</span>
+                                    <% } %>
+                                </td>
+                                <td>
+                                    <% if (user && user.role === 'admin' && registeredUser.access !== 'admin') { %>
+                                        <button class="badge role-badge badge-<%= registeredUser.access %>" 
+                                            data-id="<%= registeredUser.id %>"  
+                                            data-role="<%= registeredUser.access %>" style="border: none; cursor: pointer;"> 
+                                            <%= registeredUser.access %> <i class="fa-solid fa-repeat fa-xs"></i>
+                                        </button>
+        
+                                        <form id="role-form-<%= registeredUser.id %>" action="/admin/update-role/<%= registeredUser.id %>" method="POST" style="display:none;">
+                                            <input type="hidden" name="newRole" id="input-role-<%= registeredUser.id %>">
+                                        </form>
+                                    <% } else { %>
+                                        <span class="badge badge-<%= registeredUser.access %>">
+                                            <%= registeredUser.access %>
+                                        </span> 
+                                    <% } %>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+            <input type="text" class="search-bar" onkeyup="filterTable(this, 'userTableBody')" placeholder="Search users...">
+        </div>
+    </div>
+
+
+
+    <div id="drawerOverlay" class="drawer-overlay"></div>
+
+
+    
+    <div id="orderDrawer" class="drawer">
+        <div class="modal-header">
+            <h3>Transaction Details </h3>
+           <button onclick="closeDrawer()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div id="drawerBody" class="table-scroll"></div>
+        <div id="drawerFooter" class="modal-footer"></div>
+    </div>
+
+
+
+    <div class="section-divider"></div>
+
+
+
+    <footer>
+        <h1 class="gradient-text"><a href="/">Mirielle</a></h1>
+        <p><a href="/Terms_and_Conditions">Terms and Conditions</a> | <a href="/Privacy_Policy">Privacy Policy</a></p>
+        <p style="color: #848383;">&copy; 2025 Mirielle. All rights reserved</p>
+    </footer>
+
+
+
+    <a href="/profile" class="admin-trigger-btn"><i class="fa-solid fa-user"></i></a>
+
+
+
+    <script src="/general.js"></script>
+    <script>
+        //1. IMAGE PREVIEW LOGIC
+        function previewNewImage(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('image-preview').setAttribute('src', e.target.result);
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+
+        // 2. DRAWER LOGIC
+        const pendingOrders = <%- JSON.stringify(grouped) %>;
+        const historyOrders = <%- JSON.stringify(transactions) %>;
+        const groupedOrders = { ...pendingOrders, ...historyOrders }; 
+    
+           
+        function openDrawer(id) {
+            const order = groupedOrders[id];
+            if (!order) return; 
+        
+        
+        
+            document.getElementById('drawerBody').innerHTML = `
+                <table class="table drawer-table">
+                    <thead><tr><th>Item</th><th>Qty</th><th>Total</th></tr></thead>
+                    <tbody>
+                        ${order.items.map(i => `
+                        <tr>
+                            <td class="name">${i.product_name}</td>
+                            <td>${i.quantity}</td>
+                            <td>$${i.subtotal.toFixed(2)}</td>
+                        </tr>`).join('')}
+                    </tbody>
+                </table>
+            `;
+    
+            let footerHTML = `
+                <div class="payment">
+                    <div class="screenshot-upload">
+                        <div class="image-update-container">
+                            <img src="${order.momo_id}" alt="Payment Receipt" style="max-width: 150px; border-radius: 8px;">
+                        </div>
+                    </div>
+            
+                    <div class="payment-info">
+                        <p><strong>Name</strong> ${order.firstname} ${order.lastname}</p>
+                        <p><strong>Number:</strong> ${order.number}</p>
+                    </div>
+                </div>
+        
+        
+                <div class="modal-btns">
+                    <h3 id="modalGrandTotal">Total: $${order.total_bill.toFixed(2)}</h3>
+                    ${order.status === 'PENDING' ? `
+                    <button class="btn-approve" onclick="confirmStatus('${id}', 'COMPLETED')">Approve</button>
+                    <button class="btn-reject" onclick="confirmStatus('${id}', 'CANCELLED')">Reject</button> 
+                    ` : `
+                    <p class="status" style="color: ${order.status === 'COMPLETED' ? 'green' : 'red'};">STATUS: ${order.status}</p>
+                    `}
+                </div>
+            `;
+            
+            document.getElementById('drawerFooter').innerHTML = footerHTML;
+            document.getElementById('orderDrawer').classList.add('active');
+            document.getElementById('drawerOverlay').classList.add('active');
+            document.body.style.overflowY = 'hidden';
+        }
+
+
+        function closeDrawer() {
+            document.getElementById('orderDrawer').classList.remove('active');
+            document.getElementById('drawerOverlay').classList.remove('active');
+            document.body.style.overflowY = 'auto';
+        }
+
+
+        //3. TRANSACTION APPROVAL/REJECTION LOGIC
+        function confirmStatus(transactionId, status) {
+            const isApprove = status === 'COMPLETED';
+            
+            Swal.fire({
+                title: isApprove ? 'Approve Transaction?' : 'Reject Transaction?',
+                text: isApprove 
+                ? "This will notify the user and complete the order." 
+                : "A rejection email will be sent due to payment issues.",
+                icon: isApprove ? 'success' : 'warning',
+                showCancelButton: true,
+                confirmButtonColor: isApprove ? '#28a745' : '#dc3545',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: isApprove ? 'Yes, Approve!' : 'Yes, Reject!',
+                background: '#ffeed7',
+                color: '#333'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    document.getElementById(`form-${status}-${transactionId}`).submit();
+                }
+            });
+        }
+
+
+        //4. SEARCH LOGIC
+        function filterTable(input, tbodyId) {
+            const filter = input.value.toLowerCase();
+            const tbody = document.getElementById(tbodyId);
+            const rows = tbody.getElementsByTagName('tr');
+            
+            
+            const noResultsRow = tbody.querySelector('.no-results-row');
+            if (noResultsRow) noResultsRow.remove();
+        
+            let visibleCount = 0;
+        
+            for (let i = 0; i < rows.length; i++) {
+                // Skip the "no results" row if it exists in the loop
+                if (rows[i].classList.contains('no-results-row')) continue;
+            
+                const rowText = rows[i].textContent.toLowerCase();
+                if (rowText.indexOf(filter) > -1) {
+                    rows[i].style.display = "";
+                    visibleCount++;
+                    // Apply highlight
+                    applyHighlight(rows[i], filter);
+                } else {
+                    rows[i].style.display = "none";
+                }
+            }
+    
+            // If no results found
+            if (visibleCount === 0 && filter.length > 0) {
+                const tr = document.createElement('tr');
+                tr.className = 'no-results-row';
+                tr.innerHTML = `
+                <td colspan="4" style="text-align: center; padding: 40px; color: #848383; height: 270px;">
+                    <i class="fa-solid fa-ghost" style="font-size: 50px; margin-bottom: 10px;"></i>
+                    <p>No orders found for "${input.value}"</p>
+                </td>
+                `;
+                tbody.appendChild(tr);
+            }
+        }
+        
+        
+        function applyHighlight(element, textToHighlight) {
+            const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT, null, false);
+            let node;
+            const nodesToReplace = [];
+    
+            while (node = walker.nextNode()) {
+                if (node.nodeValue.toLowerCase().includes(textToHighlight)) {
+                    nodesToReplace.push(node);
+                }
+            }
+    
+            nodesToReplace.forEach(node => {
+                const span = document.createElement('span');
+                span.className = 'highlight';
+        
+                const content = node.nodeValue;
+                const index = content.toLowerCase().indexOf(textToHighlight);
+        
+                const before = content.substring(0, index);
+                const match = content.substring(index, index + textToHighlight.length);
+                const after = content.substring(index + textToHighlight.length);
+        
+                node.nodeValue = before;
+                const matchNode = document.createTextNode(match);
+                span.appendChild(matchNode);
+        
+                node.parentNode.insertBefore(span, node.nextSibling);
+                node.parentNode.insertBefore(document.createTextNode(after), span.nextSibling);
+            });
+        }
+
+
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.role-badge').forEach(button => {
+                button.addEventListener('click', function() {
+                    const userId = this.getAttribute('data-id');
+                    const currentRole = this.getAttribute('data-role');
+                    confirmRoleChange(userId, currentRole);
+                });
+            });
+        });
+        
+        
+        function confirmRoleChange(userId, currentRole) {
+            const nextRole = currentRole === 'manager' ? 'user' : 'manager';
+    
+            Swal.fire({
+                title: `Change to ${nextRole}?`,
+                text: `Are you sure?`,
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonText: 'Yes, change it!',
+                background: '#ffeed7',
+                color: '#333'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    const form = document.getElementById(`role-form-${userId}`);
+                    const input = document.getElementById(`input-role-${userId}`);
+                    if(form && input) {
+                        input.value = nextRole;
+                        form.submit();
+                    }
+                }
+            });
+        }
+
+    
+    </script>
+</body>
+</html>

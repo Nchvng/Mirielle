@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Login | Mirielle</title> 
+    <link rel="icon" type="image/png" sizes="32x32" href="/Home/favicon-32x32.png">
+    <link rel="icon" href="/Home/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.0.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/register.css">
+</head>
+<body>
+    <div class="register-container">
+        <div class="register">
+            <form action="/verify-login" method="POST">
+                <h1>Verify Login</h1>
+                <input type="hidden" name="email" value="<%= email %>">
+                            
+                <div class="mb-3">
+                    <label for="code" class="form-label">Verification Code</label>
+                    <input type="text" name="code" class="form-control" placeholder="123456" required maxlength="6">
+                </div>
+                            
+                <button type="submit" class="btn btn-primary w-100">Verify & Login</button>
+
+                <div class="links">
+                    <p class="phrase">We've sent a 6-digit code to your email. Please enter it below to finish logging in.</p>
+                </div>
+
+
+                <% if (typeof error !== 'undefined' && error) { %>
+                    <div style="color: red; text-align: center; font-size: 14px; margin-top: 6px;"><%= error %></div>
+                <% } %>
+            </form>
+
+        
+            <div class="sign">
+                <h1>Veify Login</h1>
+                <p>We've sent a 6-digit code to your email. Please enter it below to finish logging in.</a></p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

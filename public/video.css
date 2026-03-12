@@ -1,0 +1,114 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap');
+
+.video-container-load{
+    width: 100%;
+    background-color: black;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.video-container-load .signin{
+    position: absolute; 
+    top: 20px; 
+    right: 0;  
+}
+.video-container-load .signin i{
+    font-size: 16px;
+    border: 1px solid white;
+    padding: 6px;
+    border-radius: 50%;
+    color: white;
+    transition: .3s ease;
+}
+.video-container-load .signin i:hover{
+    border: 1px solid limegreen;
+    color: limegreen;
+}
+
+.video-container-load .img{
+    width: 180px;
+    height: 240px;
+    border-radius: 30px;
+    transition: 1s ease;
+    box-shadow: 0 2px 4px rgb(0, 255, 0, 0.7);
+}
+.video-container-load h4{
+    font-family: 'Dancing Script', cursive;
+    margin-top: 5px;
+    text-align: center;
+}
+header .content .btns {
+    display: flex;
+    align-items: center;
+}
+/*button work*/
+.video-container-load a {
+    margin-right: 10px; 
+    font-size: 12px;
+    text-decoration: none;
+    padding: 8px 70px;
+    transition: 0.6s ease ;
+    border-radius: 20px;
+}
+#countdown-container {
+    position: relative;
+    width: 60px;
+    height: 60px;
+}
+#countdown {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 18px;
+    color: limegreen;
+}
+.loader {
+    border: 5px solid limegreen; /* Light gray */
+    border-left: 5px solid black; /* Green */
+    border-radius: 50%;
+    width: 100%;
+    height: 100%;
+    animation: spin 10s linear infinite;
+}
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+
+.video-container-load #captcha-form{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    display: none;
+}
+.video-container-load #captcha-form button{
+    background-color: limegreen;
+    color: white;
+    padding: 4px 6px;
+    border-top-right-radius: 20px;
+    border-bottom-right-radius: 20px;
+    border: none;
+    transition: .3s linear;
+    font-size: 14px;
+}
+.video-container-load #captcha-form button:hover{
+    color: limegreen;
+    background-color: white;    
+}
+.video-container-load #captcha-form input{
+    border-top-left-radius: 20px;
+    border-bottom-left-radius: 20px;
+    outline: none;
+    border: 1px solid limegreen;
+    background: transparent;
+    color: white;
+    padding: 3.5px 8px;
+    transition: .3s linear;
+    -webkit-transition: 1s linear;
+    width: 150px;
+}

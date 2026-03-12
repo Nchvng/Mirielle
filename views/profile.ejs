@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile | Mirielle</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="/Home/favicon-32x32.png">
+    <link rel="icon" href="/Home/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.0.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="/general.css">
+        <link rel="stylesheet" href="profile.css">
+    </head>
+<body>
+    <header id="main-header">
+        <nav id="navbar">
+            <div class="logo-container">
+                <h1 class="gradient-text"><a href="/">Mirielle</a></h1>
+            </div>
+      
+            <div class="end_bx">
+                <ul id="nav-links" class="desktop-only">
+                    <li><a href="/" class="menu">Home</a></li>
+                    <li><a href="/shop" class="menu">Shop</a></li>
+                    <li><a href="/about-us" class="menu">About</a></li>
+                    <li><a href="/contact" class="menu">Contact</a></li>
+                </ul>
+            </div>
+            
+            
+            <div class="end_bx">
+                <ul id="nav-links" class="desktop-only">
+                    <li><a href="/search" class="menu"><i class="fa-solid fa-magnifying-glass"></i></a></li>
+                    <li><a href="/cart" class="menu"><i class="fa-solid fa-bag-shopping"></i></a></li>
+                    <li><a href="/wishlist" class="menu"><i class="fa-solid fa-heart"></i></a></li>
+                    <li><a href="/profile" class="menu active"><i class="fa-solid fa-user"></i></a></li>
+                </ul>
+            </div>
+            
+            
+            <div class="hide-hamburger">
+                <a href="/search" class="menu"><i class="fa-solid fa-magnifying-glass"></i></a>
+                <div class="hamburger" id="hamburger-menu" onclick="toggleNavDrawer()">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+
+
+    <div id="navDrawer" class="navside-drawer">
+        <div class="navdrawer-header">
+            <button onclick="toggleNavDrawer()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="navdrawer-content">
+            <ul class="mobile-nav-list">
+                <li><a href="/"><i class="fa-solid fa-house"></i>  Home</a></li>
+                <li><a href="/shop"><i class="fa-solid fa-bag-shopping"></i>  Shop</a></li>
+                <li><a href="/about-us"><i class="fa-solid fa-circle-info"></i>  About</a></li>
+                <li><a href="/contact"><i class="fa-solid fa-envelope"></i>  Contact</a></li>
+                <li><a href="/wishlist"><i class="fa-solid fa-heart"></i>  Wishlist</a></li>
+                <li><a href="/cart"><i class="fa-solid fa-bag-shopping"></i>  Cart</a></li>
+                <li><a href="/profile" class="active"><i class="fa-solid fa-user"></i>  Profile</a></li>
+            </ul>
+        </div>
+    </div>
+
+
+
+    <div class="admin-container">
+        <div class="admin-card">
+            <h3>Your Profile</h3>
+            <form action="/profile/update" method="POST" enctype="multipart/form-data">
+                <div class="container-input">                    
+                    <div class="admin-flex">
+                        <input type="text" name="firstname" value="<%= user.firstname %>" required>
+                        <input type="text" name="lastname" value="<%= user.lastname %>" required>
+                        <input type="email" name="email" value="<%= user.email %>" disabled>
+                        <input type="text" name="number" value="<%= user.number %>">
+                        <input type="text" name="address" value="<%= user.address %>">
+                
+                
+                    
+                        <input type="date" id="dob" name="dob" value="<%= user.dob %>">                
+                        <div class="password-trigger-wrapper">
+                            <input type="password" id="fakePassword" value="********" readonly onclick="document.getElementById('passwordModal').style.display='block'" style="cursor: pointer;">
+                        </div>
+                    </div>
+                
+                    
+                        <div class="image-update-container">
+                            <h2><%= user.access %></h2>
+                            <label for="profilePicInput" class="image-label">
+                                <img src="<%= user.profile_picture || '/Home/placeholder-receipt.jpg' %>" id="image-preview">
+                                <div class="overlay">
+                                    <i class="fa-solid fa-camera"></i>
+                                    <span>Edit Profile Pic</span>
+                                </div>
+                            </label>
+
+                            <button type="button" onclick="removeProfilePic()" style="background:none; border:none; color:red; font-size:11px; cursor:pointer; margin-top:5px;">
+                                <i class="fa-solid fa-trash"></i> Remove Photo
+                            </button>
+
+                            <input type="file" name="profilePic" id="profilePicInput" accept="image/*" onchange="previewNewImage(this)">
+        
+                            <input type="hidden" name="existingPic" id="existingPicInput" value="<%= user.profile_picture %>">
+                        </div>
+                </div>
+
+
+                <div class="butts">
+                    <button type="submit" id="save-btn">Save Changes</button>
+                    <a href="/logout" id="logout-btn"><i class="fa-solid fa-right-from-bracket icon"></i></a>
+                </div>
+            </form>
+
+
+            
+            
+
+
+
+            <div id="passwordModal" class="modal" style="display:none;">
+                    <div class="modal-content">
+                        <span onclick="document.getElementById('passwordModal').style.display='none'" style="cursor:pointer;">&times;</span>
+                        <form action="/profile/change-password" method="POST">
+                            <input type="password" name="currentPassword" placeholder="Current Password" required>
+                            <input type="password" name="newPassword" placeholder="New Password" required>
+                            <input type="password" name="confirmPassword" placeholder="Confirm New Password" required>
+                            <a href="/forgot-password">Forgot Password?</a>
+                            <button type="submit">Update Password</button>
+                        </form>
+                    </div>
+                </div>
+        </div>
+
+
+
+        <div class="admin-card">
+    <h3><i class="fa-solid fa-clock-rotate-left"></i> My Transactions</h3>            
+    <div class="table-wrapper">
+        <table id="historyTable">
+            <thead>
+                <tr>
+                    <th>Transaction ID</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody id="historyTableBody">
+                <% Object.values(transactions).forEach(order => { %>
+                    <tr onclick="openDrawer('<%= order.transaction_id %>')" style="cursor:pointer;">
+                        <td><strong><%= order.transaction_id %></strong></td>
+                        <td>$<%= Number(order.total_bill).toFixed(2) %></td>
+                        <td>
+                            <span class="badge <%= order.status === 'COMPLETED' ? 'bg-success' : (order.status === 'PENDING' ? 'bg-warning' : 'bg-danger') %>">
+                                <%= order.status %>
+                            </span>
+                        </td>
+                        <td><%= new Date(order.created_at).toLocaleDateString() %></td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+<div id="drawerOverlay" class="drawer-overlay"></div>
+
+
+<div id="orderDrawer" class="order-drawer">
+    <div class="drawer-header">
+        <h4>Order Details</h4>
+        <span class="close-drawer" onclick="closeDrawer()">&times;</span>
+    </div>
+    <div id="drawerBody" class="drawer-body"></div>
+    <div id="drawerFooter" class="drawer-footer"></div>
+</div>
+
+
+
+
+    </div>
+    <script src="/general.js"></script>
+    <script>
+        function previewNewImage(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('image-preview').setAttribute('src', e.target.result);
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+
+        function removeProfilePic() {
+    // 1. Reset the preview to the placeholder
+    document.getElementById('image-preview').src = '/Home/placeholder-receipt.jpg';
+    
+    // 2. Set the hidden input value to a flag 'REMOVE'
+    document.getElementById('existingPicInput').value = 'REMOVE';
+    
+    // 3. Clear any selected file from the file input
+    document.getElementById('profilePicInput').value = "";
+}
+    </script>
+    <script>
+    const userTransactions = <%- JSON.stringify(transactions) %>;
+
+    function openDrawer(id) {
+        const order = userTransactions[id];
+        if (!order) return; 
+
+        // Populate Items Table
+        document.getElementById('drawerBody').innerHTML = `
+            <table class="table drawer-table">
+                <thead><tr><th>Item</th><th>Qty</th><th>Total</th></tr></thead>
+                <tbody>
+                    ${order.items.map(i => `
+                    <tr>
+                        <td class="name">${i.product_name}</td>
+                        <td>${i.quantity}</td>
+                        <td>$${i.subtotal.toFixed(2)}</td>
+                    </tr>`).join('')}
+                </tbody>
+            </table>`;
+
+        // Populate Footer with Status and Total (Removed Approve/Reject buttons for users)
+        document.getElementById('drawerFooter').innerHTML = `
+            <div class="payment">
+                <div class="payment-info">
+                    <p><strong>Transaction ID:</strong> ${order.transaction_id}</p>
+                    <p><strong>Date:</strong> ${new Date(order.created_at).toLocaleString()}</p>
+                    <p><strong>Status:</strong> <span style="color: ${order.status === 'COMPLETED' ? 'green' : (order.status === 'PENDING' ? 'orange' : 'red')}">${order.status}</span></p>
+                </div>
+            </div>
+            <div class="modal-btns">
+                <h3 id="modalGrandTotal">Total: $${order.total_bill.toFixed(2)}</h3>
+            </div>`;
+
+        document.getElementById('orderDrawer').classList.add('active');
+        document.getElementById('drawerOverlay').classList.add('active');
+        document.body.style.overflowY = 'hidden';
+    }
+
+    function closeDrawer() {
+        document.getElementById('orderDrawer').classList.remove('active');
+        document.getElementById('drawerOverlay').classList.remove('active');
+        document.body.style.overflowY = 'auto';
+    }
+</script>
+</body>
+</html>
